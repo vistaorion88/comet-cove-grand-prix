@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Comet Cove Grand Prix — kart racer</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #0a6a7d; font-family: system-ui, sans-serif;
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent; touch-action: none;
+  }
+  #game { display: block; }
+  .pedals {
+    position: fixed; bottom: 0; z-index: 5; display: none;
+    gap: 12px; padding: 0 14px 92px;
+  }
+  body.touch .pedals { display: flex; }
+  #steer-pad { left: 0; }
+  #pedal-pad { right: 0; }
+  .pedals button {
+    width: 72px; height: 72px; border-radius: 50%;
+    border: 2.5px solid rgba(255,255,255,0.75);
+    background: rgba(13,22,36,0.55); color: #fff;
+    font: 900 24px system-ui, sans-serif; cursor: pointer;
+    touch-action: none;
+  }
+  .pedals button small {
+    display: block; font-size: 10px; letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.8);
+  }
+  .pedals button.held { background: rgba(255,83,71,0.8); }
+  #btn-gas { width: 84px; height: 84px; background: rgba(46,158,91,0.6); }
+  #btn-gas.held { background: rgba(46,158,91,0.95); }
+  #btn-item { background: rgba(255,157,46,0.65); font-size: 15px; }
+  #btn-item.held { background: rgba(255,157,46,0.95); }
+  @media (max-width: 640px) {
+    .pedals { padding-bottom: 84px; gap: 9px; }
+    .pedals button { width: 62px; height: 62px; }
+    #btn-gas { width: 74px; height: 74px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="800"></canvas>
+<div class="pedals" id="steer-pad">
+  <button id="btn-left" aria-label="Steer left">◀</button>
+  <button id="btn-right" aria-label="Steer right">▶</button>
+</div>
+<div class="pedals" id="pedal-pad">
+  <button id="btn-drift" aria-label="Drift">↷<small>DRIFT</small></button>
+  <button id="btn-item" aria-label="Use item">ITEM</button>
+  <button id="btn-brake" aria-label="Brake">▼<small>BRAKE</small></button>
+  <button id="btn-gas" aria-label="Accelerate">▲<small>GAS</small></button>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
